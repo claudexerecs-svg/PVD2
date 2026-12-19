@@ -1,0 +1,33 @@
+.indicador {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--cartao);
+  font-size: 12px;
+}
+
+.indicador-bolinha {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.indicador-bolinha.verde {
+  background: var(--verde);
+}
+
+.indicador-bolinha.amarelo {
+  background: var(--amarelo);
+}
+
+.indicador-bolinha.vermelho {
+  background: var(--vermelho);
+}
+
+.indicador-texto {
+  color: var(--texto-fraco);
+  line-height: 1.3;
+}

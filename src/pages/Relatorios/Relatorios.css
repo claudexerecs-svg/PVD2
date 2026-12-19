@@ -1,0 +1,42 @@
+/* ===== Filtro de datas ===== */
+.relatorio-filtros {
+  display: flex;
+  gap: 12px;
+}
+
+.relatorio-filtros label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+/* ===== Cartões de resumo ===== */
+.relatorio-resumo {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.relatorio-cartao {
+  flex: 1;
+  max-width: 240px;
+  padding: 16px;
+  border: 1px solid #27272a;
+  border-radius: 10px;
+  background: #16161a;
+}
+
+.relatorio-cartao span {
+  display: block;
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+.relatorio-cartao strong {
+  display: block;
+  margin-top: 6px;
+  color: #fff;
+  font-size: 24px;
+}

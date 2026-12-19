@@ -1,0 +1,13 @@
+/* Menu à esquerda, página à direita, ocupando a tela toda */
+.layout {
+  display: flex;
+  height: 100vh;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+.layout-conteudo {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}

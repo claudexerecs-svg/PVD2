@@ -1,0 +1,181 @@
+/* ===== Filtro de período ===== */
+.painel-filtro {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--cartao);
+}
+
+.painel-filtro button {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 7px;
+  background: none;
+  color: var(--texto-fraco);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.painel-filtro button.ativo {
+  background: var(--destaque);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ===== Copiloto ===== */
+.copiloto {
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border: 1px solid rgba(91, 124, 250, 0.4);
+  border-radius: 10px;
+  background: rgba(91, 124, 250, 0.08);
+}
+
+.copiloto p {
+  margin: 0;
+  color: var(--texto-forte);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.painel-sobe {
+  color: #86efac !important;
+}
+
+.painel-desce {
+  color: #fca5a5 !important;
+}
+
+.painel-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.painel-titulo {
+  margin: 0 0 12px;
+  color: var(--texto-forte);
+  font-size: 15px;
+}
+
+.painel-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.painel-lista li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px solid var(--borda);
+  font-size: 14px;
+}
+
+.painel-lista li:first-child {
+  border-top: none;
+}
+
+.painel-detalhe {
+  background: #0f0f12;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.painel-detalhe-formas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+/* ===== Barras horizontais (uma série, uma cor) ===== */
+.barras {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.barras-linha {
+  display: grid;
+  grid-template-columns: 110px 1fr 100px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.barras-rotulo {
+  color: var(--texto);
+}
+
+.barras-trilho {
+  height: 14px;
+}
+
+.barras-barra {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 0 4px 4px 0; /* ponta arredondada só no fim da barra */
+  background: var(--destaque-claro);
+}
+
+.barras-linha:hover .barras-barra {
+  filter: brightness(1.2);
+}
+
+.barras-valor {
+  color: var(--texto-forte);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* ===== Colunas (vendas por hora) ===== */
+.colunas {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  height: 180px;
+}
+
+.colunas-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.colunas-valor {
+  height: 16px;
+  color: var(--texto-forte);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.colunas-trilho {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--borda-forte); /* linha de base */
+}
+
+.colunas-barra {
+  display: block;
+  width: 100%;
+  border-radius: 4px 4px 0 0; /* ponta arredondada só em cima */
+  background: var(--destaque-claro);
+}
+
+.colunas-item:hover .colunas-barra {
+  filter: brightness(1.2);
+}
+
+.colunas-rotulo {
+  color: var(--texto-apagado);
+  font-size: 11px;
+}

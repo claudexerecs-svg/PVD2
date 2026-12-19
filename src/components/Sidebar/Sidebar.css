@@ -1,0 +1,129 @@
+/* ===== Barra lateral (estreita para caber em telas 1366 × 768) ===== */
+.sidebar {
+  width: 210px;
+  height: 100vh;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--superficie);
+  border-right: 1px solid var(--borda);
+  padding: 16px 12px;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 0 6px;
+}
+
+.sidebar-logo-icone {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--destaque);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.sidebar-logo-texto {
+  overflow: hidden;
+  color: var(--texto-forte);
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--texto-fraco);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sidebar-item:hover {
+  background: #1c1c21;
+  color: var(--texto-forte);
+}
+
+.sidebar-item.ativo {
+  background: rgba(91, 124, 250, 0.16);
+  color: var(--texto-forte);
+  font-weight: 600;
+}
+
+.sidebar-item-icone {
+  width: 20px;
+  text-align: center;
+}
+
+.sidebar-rodape {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--borda);
+}
+
+.sidebar-operador {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar-operador strong {
+  display: block;
+  color: var(--texto-forte);
+  font-size: 13px;
+}
+
+.sidebar-operador small {
+  color: var(--texto-apagado);
+  font-size: 12px;
+}
+
+.sidebar-avatar {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--borda);
+  color: var(--foco);
+  font-weight: 700;
+}
+
+.sidebar-sair {
+  width: 100%;
+  padding: 7px;
+  border: 1px solid var(--borda-forte);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--texto);
+  cursor: pointer;
+}
+
+.sidebar-sair:hover {
+  border-color: var(--vermelho);
+  color: #fca5a5;
+}

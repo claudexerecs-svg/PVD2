@@ -1,0 +1,94 @@
+/* Barra acima das tabelas: busca à esquerda, botão à direita */
+.prod-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.prod-barra p {
+  margin: 0;
+}
+
+/* Formulário em destaque acima da tabela */
+.prod-form {
+  margin-bottom: 16px;
+  border-color: var(--destaque-claro);
+}
+
+.prod-form h3 {
+  margin: 0 0 14px;
+  color: var(--texto-forte);
+  font-size: 16px;
+}
+
+.prod-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.prod-fiscal {
+  margin-top: 14px;
+  color: var(--texto-fraco);
+  font-size: 13px;
+}
+
+.prod-fiscal summary {
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+code {
+  color: var(--foco);
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+/* Categorias */
+.cat-cores {
+  display: flex;
+  gap: 6px;
+  height: 40px;
+  align-items: center;
+}
+
+.cat-cor {
+  width: 26px;
+  height: 26px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.cat-cor.ativa {
+  border-color: #fff;
+}
+
+.cat-bolinha {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+
+/* Importação */
+.import-passos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.import-acoes {
+  display: flex;
+  gap: 10px;
+}
+
+.import-erros {
+  margin: 0 0 12px;
+  padding-left: 20px;
+  color: #fca5a5;
+  font-size: 13px;
+}

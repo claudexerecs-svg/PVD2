@@ -1,111 +1,380 @@
+/* =========================================================
+   ESTILOS GLOBAIS DO PDV
+   Cores, fontes e peças reutilizáveis (botão, campo, tabela,
+   janela, aviso). As telas só acrescentam o que é delas.
+   ========================================================= */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --fundo: #0a0a0c;
+  --superficie: #111114;
+  --cartao: #16161a;
+  --borda: #27272a;
+  --borda-forte: #3f3f46;
+  --texto: #e4e4e7;
+  --texto-forte: #ffffff;
+  --texto-fraco: #a1a1aa;
+  --texto-apagado: #71717a;
+  --destaque: #0000ff; /* cor única de destaque (botões principais) */
+  --destaque-hover: #2020ff;
+  --destaque-claro: #5b7cfa; /* barras de gráfico e textos azuis no fundo escuro */
+  --foco: #5eead4;
+  --verde: #22c55e; /* só para "confirmado" */
+  --vermelho: #ef4444; /* só para "erro / cancelar" */
+  --amarelo: #f59e0b; /* só para "atenção" */
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  font-family: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  background: var(--fundo);
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+/* Contorno visível para quem usa só o teclado */
+:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+
+/* ===== Página com rolagem própria ===== */
+.pagina {
+  height: 100%;
+  overflow-y: auto;
+  padding: 22px 24px;
+}
+
+.pagina-topo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.pagina-topo h1 {
+  margin: 0;
+  color: var(--texto-forte);
+  font-size: 24px;
+}
+
+.pagina-topo p {
+  margin: 4px 0 0;
+  color: var(--texto-apagado);
+  font-size: 13px;
+}
+
+.secao-titulo {
+  margin: 26px 0 10px;
+  color: var(--texto-forte);
+  font-size: 16px;
+}
+
+/* ===== Botões ===== */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--borda-forte);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--texto);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.botao:hover:not(:disabled) {
+  border-color: var(--foco);
+}
+
+.botao:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.botao.principal {
+  border-color: var(--destaque);
+  background: var(--destaque);
+  color: #fff;
+}
+
+.botao.principal:hover:not(:disabled) {
+  background: var(--destaque-hover);
+}
+
+.botao.perigo {
+  border-color: rgba(239, 68, 68, 0.6);
+  color: #fca5a5;
+}
+
+.botao.pequeno {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.botao.grande {
+  height: 50px;
+  font-size: 16px;
+}
+
+/* ===== Campos ===== */
+.campo {
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
+  gap: 6px;
+  color: var(--texto-fraco);
+  font-size: 12px;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+.campo input,
+.campo select,
+.campo textarea,
+.entrada {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: var(--cartao);
+  color: var(--texto-forte);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+.campo textarea {
+  height: auto;
+  min-height: 70px;
+  padding: 10px 12px;
+  resize: vertical;
 }
-h2 {
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus,
+.entrada:focus {
+  border-color: var(--foco);
+}
+
+.campo-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--texto);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.campo-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--destaque);
+}
+
+/* Grade de campos que se ajusta à largura */
+.grade-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+
+/* ===== Cartões ===== */
+.cartao {
+  padding: 16px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--cartao);
+}
+
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.cartao-numero span {
+  display: block;
+  color: var(--texto-fraco);
+  font-size: 12px;
+}
+
+.cartao-numero strong {
+  display: block;
+  margin-top: 6px;
+  color: var(--texto-forte);
   font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.cartao-numero small {
+  display: block;
+  margin-top: 4px;
+  color: var(--texto-apagado);
+  font-size: 12px;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* ===== Tabelas ===== */
+.tabela-caixa {
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  overflow: auto;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tabela th {
+  position: sticky;
+  top: 0;
+  padding: 11px 14px;
+  background: var(--cartao);
+  color: var(--texto-fraco);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.tabela td {
+  padding: 11px 14px;
+  border-top: 1px solid var(--borda);
+  color: var(--texto);
+}
+
+.tabela tbody tr:hover {
+  background: #131317;
+}
+
+.tabela .direita {
+  text-align: right;
+}
+
+.tabela .acoes {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.tabela .acoes .botao + .botao {
+  margin-left: 6px;
+}
+
+.linha-apagada td {
+  opacity: 0.5;
+}
+
+/* ===== Selos de situação ===== */
+.selo {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.selo.verde {
+  background: rgba(34, 197, 94, 0.15);
+  color: #86efac;
+}
+
+.selo.vermelho {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+}
+
+.selo.amarelo {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fcd34d;
+}
+
+.selo.cinza {
+  background: var(--borda);
+  color: var(--texto-fraco);
+}
+
+/* ===== Avisos ===== */
+.aviso {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.aviso.sucesso {
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+.aviso.erro {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.aviso.atencao {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.texto-apagado {
+  color: var(--texto-apagado);
+  font-size: 13px;
+}
+
+/* ===== Abas ===== */
+.abas {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--borda);
+  overflow-x: auto;
+}
+
+.abas button {
+  padding: 10px 16px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--texto-fraco);
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.abas button.ativa {
+  border-bottom-color: var(--destaque-claro);
+  color: var(--texto-forte);
+  font-weight: 600;
+}
+
+/* ===== Teclas de atalho (ex.: F10) ===== */
+kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 1px 6px;
+  border: 1px solid var(--borda-forte);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--cartao);
+  color: var(--texto-forte);
+  font: 600 11px/1.5 ui-monospace, Consolas, monospace;
+  text-align: center;
 }

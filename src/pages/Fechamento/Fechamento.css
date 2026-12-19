@@ -1,0 +1,36 @@
+.fech-campo {
+  width: 140px;
+  text-align: right;
+}
+
+.fech-ok,
+.tabela td.fech-ok {
+  color: #86efac;
+  font-weight: 700;
+}
+
+.fech-erro,
+.tabela td.fech-erro {
+  color: #fca5a5;
+  font-weight: 700;
+}
+
+/* Faixa grande com o resultado */
+.fech-total {
+  margin-bottom: 18px;
+  padding: 18px;
+  border-radius: 10px;
+  font-size: 26px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.fech-total.bateu {
+  background: rgba(34, 197, 94, 0.12);
+  color: #86efac;
+}
+
+.fech-total.nao-bateu {
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+}

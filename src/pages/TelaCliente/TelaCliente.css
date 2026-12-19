@@ -1,0 +1,241 @@
+/* Tela do cliente: grande, bonita, pensada para ser vista de longe */
+.cliente {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: radial-gradient(circle at top, #1a1a40 0%, #0a0a0c 60%);
+  color: #fff;
+  font-family: 'Inter', system-ui, sans-serif;
+  text-align: center;
+}
+
+/* ----- Espera ----- */
+.cliente-espera h1 {
+  margin: 0;
+  font-size: 64px;
+}
+
+.cliente-sub {
+  margin: 8px 0 40px;
+  color: var(--texto-fraco);
+  font-size: 26px;
+}
+
+.cliente-destaques {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(200px, 260px));
+  gap: 16px;
+}
+
+.cliente-destaque {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 20px;
+}
+
+.cliente-destaque strong {
+  color: var(--foco);
+  font-size: 26px;
+}
+
+.cliente-dica {
+  margin-top: 40px;
+  color: #fcd34d;
+  font-size: 20px;
+}
+
+/* ----- Pedido em andamento ----- */
+.cliente-pedido {
+  flex-direction: row;
+  align-items: stretch;
+  gap: 32px;
+  text-align: left;
+}
+
+.cliente-itens {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.cliente-itens h2 {
+  margin: 0 0 20px;
+  color: var(--texto-fraco);
+  font-size: 24px;
+}
+
+.cliente-itens ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cliente-item {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 24px;
+  animation: entrar 0.35s ease-out;
+}
+
+.cliente-item img,
+.cliente-item-foto {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  object-fit: cover;
+  font-size: 32px;
+}
+
+.cliente-item small {
+  display: block;
+  color: #fcd34d;
+  font-size: 16px;
+}
+
+.cliente-lado {
+  width: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  text-align: center;
+}
+
+.cliente-total-rotulo {
+  margin: 0;
+  color: var(--texto-fraco);
+  font-size: 24px;
+}
+
+.cliente-total {
+  margin: 0;
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.cliente-fidelidade {
+  color: #86efac;
+  font-size: 20px;
+}
+
+.cliente-desconto {
+  color: var(--foco);
+  font-size: 20px;
+}
+
+.cliente-pix {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  font-size: 20px;
+}
+
+.cliente-pix p {
+  margin: 0;
+}
+
+.cliente-pix small {
+  color: var(--texto-fraco);
+}
+
+/* ----- Concluído ----- */
+.cliente-check {
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--verde);
+  font-size: 70px;
+  animation: pulo 0.5s ease-out;
+}
+
+.cliente-concluida h1 {
+  margin: 20px 0 10px;
+  font-size: 56px;
+}
+
+.cliente-senha-rotulo {
+  margin: 0;
+  color: var(--texto-fraco);
+  font-size: 24px;
+}
+
+.cliente-senha {
+  margin: 0;
+  font-size: 120px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.cliente-troco {
+  font-size: 28px;
+  color: #86efac;
+}
+
+.cliente-pontos {
+  margin-top: 20px;
+  padding: 20px 30px;
+  border-radius: 16px;
+  background: rgba(245, 158, 11, 0.12);
+  color: #fcd34d;
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+.cliente-obrigado {
+  margin-top: 30px;
+  font-size: 24px;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pulo {
+  0% {
+    transform: scale(0.3);
+  }
+  70% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .cliente-item,
+  .cliente-check {
+    animation: none;
+  }
+}

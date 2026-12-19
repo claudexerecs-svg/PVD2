@@ -1,0 +1,45 @@
+/* Blocos da tela de configurações */
+.loja-bloco {
+  margin-bottom: 14px;
+}
+
+.loja-bloco h3 {
+  margin: 0 0 14px;
+  color: var(--texto-forte);
+  font-size: 15px;
+}
+
+.loja-bloco p {
+  margin: 10px 0 0;
+}
+
+.loja-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* Reaproveitado da tela de produtos */
+.prod-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.prod-barra p {
+  margin: 0;
+}
+
+.prod-form {
+  margin-bottom: 16px;
+  border-color: var(--destaque-claro);
+}
+
+.prod-form h3 {
+  margin: 0 0 14px;
+  color: var(--texto-forte);
+  font-size: 16px;
+}

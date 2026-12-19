@@ -1,0 +1,12 @@
+{
+  "name": "PDV Hamburgueria",
+  "short_name": "PDV",
+  "description": "Caixa rápido que funciona sem internet",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0a0a0c",
+  "theme_color": "#0000ff",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

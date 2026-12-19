@@ -1,0 +1,176 @@
+/* ===== Página inteira: fundo escuro com o card centralizado ===== */
+.home {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a0c;
+  font-family: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  padding: 16px;
+}
+
+/* ===== Card do formulário ===== */
+.login-card {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Textos do topo ===== */
+.login-titulo {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.login-subtitulo {
+  margin: 6px 0 24px;
+  font-size: 13px;
+  color: #a1a1aa;
+}
+
+/* ===== Rótulos (Usuário / Senha) ===== */
+.login-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #e4e4e7;
+  margin-bottom: 8px;
+}
+
+/* Linha que coloca "Senha" à esquerda e o link à direita */
+.login-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.login-link {
+  font-size: 12px;
+  font-weight: 600;
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+.login-link:hover {
+  text-decoration: underline;
+}
+
+/* ===== Caixa do campo (ícone + input) ===== */
+.login-campo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 12px;
+  margin-bottom: 20px;
+  background: #16161a;
+  border: 1px solid #27272a;
+  border-radius: 8px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Quando o input está focado, a borda fica azul-esverdeada */
+.login-campo:focus-within {
+  border-color: #5eead4;
+  box-shadow: 0 0 0 1px #5eead4;
+}
+
+.login-campo input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.login-campo input::placeholder {
+  color: #71717a;
+}
+
+/* Ícones desenhados em SVG (pessoa, cadeado, olho) */
+.login-icone,
+.login-olho svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #a1a1aa;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* Botão do olho: sem fundo, só o ícone */
+.login-olho {
+  display: flex;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.login-olho:hover svg {
+  stroke: #ffffff;
+}
+
+/* ===== Checkbox ===== */
+.login-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 12px;
+  color: #e4e4e7;
+  cursor: pointer;
+}
+
+.login-checkbox input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: #0000ff; /* cor do check */
+  cursor: pointer;
+}
+
+/* ===== Botão principal ===== */
+.login-botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  background: #0000ff;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.login-botao:hover {
+  background: #2020ff;
+}
+
+/* Botão desativado enquanto espera o Supabase */
+.login-botao:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* ===== Mensagem de erro ===== */
+.login-erro {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  border-radius: 8px;
+  text-align: center;
+}

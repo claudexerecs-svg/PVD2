@@ -1,121 +1,51 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+// Componente raiz: decide o que mostrar
+// - endereço com #cliente/123 -> Tela do cliente (monitor/tablet virado para o cliente)
+// - sem login                 -> Tela de login
+// - com login                 -> Sistema (menu + páginas)
+import { useEffect, useState } from 'react'
+import Home from './pages/Home/Home'
+import TelaCliente from './pages/TelaCliente/TelaCliente'
+import Layout from './components/Layout/Layout'
+import { PdvProvider } from './lib/pdv'
+import { supabase } from './lib/supabase'
+import { lerOperador, salvarOperador, apagarOperador } from './utils/cookies'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [operador, setOperador] = useState(() => lerOperador())
+  const [hash, setHash] = useState(window.location.hash)
+
+  // Acompanha mudanças no endereço (#cliente)
+  useEffect(() => {
+    const mudou = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', mudou)
+    return () => window.removeEventListener('hashchange', mudou)
+  }, [])
+
+  if (hash.startsWith('#cliente')) {
+    // "#cliente/12" -> 12 (código do operador do caixa)
+    return <TelaCliente codigo={hash.split('/')[1] || lerOperador()?.codigo} />
+  }
+
+  function entrar(dadosOperador, manterConectado) {
+    salvarOperador(dadosOperador, manterConectado)
+    setOperador(dadosOperador)
+  }
+
+  async function sair() {
+    if (operador?.token && navigator.onLine) {
+      await supabase.rpc('logout', { p_token: operador.token })
+    }
+    apagarOperador()
+    setOperador(null)
+  }
+
+  if (!operador) return <Home onLogin={entrar} />
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Oi, tudo bem?</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href={`${import.meta.env.BASE_URL}icons.svg#documentation-icon`}></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href={`${import.meta.env.BASE_URL}icons.svg#social-icon`}></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href={`${import.meta.env.BASE_URL}icons.svg#github-icon`}></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href={`${import.meta.env.BASE_URL}icons.svg#discord-icon`}></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href={`${import.meta.env.BASE_URL}icons.svg#x-icon`}></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href={`${import.meta.env.BASE_URL}icons.svg#bluesky-icon`}></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    // "key" recria tudo do zero se outra pessoa entrar
+    <PdvProvider key={operador.token} operador={operador}>
+      <Layout onSair={sair} />
+    </PdvProvider>
   )
 }
 
