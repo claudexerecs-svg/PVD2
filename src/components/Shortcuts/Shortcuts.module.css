@@ -1,0 +1,9 @@
+.body {
+    height: 40px;
+    background-color: var(--background2);
+    width: 100%;
+    margin-left: 10px;
+    margin-right: 5px;
+    margin-top: 5px;
+    border-radius: 10px;
+}
